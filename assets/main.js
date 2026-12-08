@@ -11,7 +11,7 @@ addEventListener('scroll', sc, { passive: true }); sc();
 
 // mobile menu
 const nav = $('#nav'), bg = $('#burger');
-bg.onclick = () => { nav.classList.toggle('on'); bg.classList.toggle('on'); hdr.classList.add('solid'); };
+bg.onclick = () => { nav.style.top = hdr.getBoundingClientRect().bottom + 'px'; nav.classList.toggle('on'); bg.classList.toggle('on'); hdr.classList.add('solid'); };
 $$('#nav a').forEach(a => a.onclick = () => { nav.classList.remove('on'); bg.classList.remove('on'); });
 
 // hero slides (home only)
