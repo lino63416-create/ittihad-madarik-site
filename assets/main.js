@@ -11,7 +11,7 @@ addEventListener('scroll', sc, { passive: true }); sc();
 
 // mobile menu
 const nav = $('#nav'), bg = $('#burger');
-bg.onclick = () => { nav.style.top = hdr.getBoundingClientRect().bottom + 'px'; nav.classList.toggle('on'); bg.classList.toggle('on'); hdr.classList.add('solid'); };
+bg.onclick = () => { nav.classList.toggle('on'); bg.classList.toggle('on'); hdr.classList.add('solid'); };
 $$('#nav a').forEach(a => a.onclick = () => { nav.classList.remove('on'); bg.classList.remove('on'); });
 
 // hero slides (home only)
@@ -49,7 +49,6 @@ const tabsBox = $('#tabs');
 function tab(id) {
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.p === id));
   $$('.panel').forEach(p => p.classList.toggle('on', p.id === id));
-  $$('.pinfo').forEach(p => p.hidden = p.dataset.for !== id);
 }
 if (tabsBox) {
   $$('.tab').forEach(t => t.onclick = () => tab(t.dataset.p));
@@ -81,14 +80,7 @@ const form = $('#form');
 if (form) form.onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  window.open('https://wa.me/966552894990?text=' + encodeURIComponent(`طلب عرض سعر من الموقع\nالاسم: ${f.get('name')}\nالجوال: ${f.get('phone')}\nالجهة: ${f.get('company') || '-'}\nالخدمة: ${f.get('service')}\n${f.get('msg')}`), '_blank');
-};
-
-const mb = $('#mailBtn');
-if (mb) mb.onclick = () => {
-  if (!form.reportValidity()) return;
-  const f = new FormData(form);
-  location.href = 'mailto:info@im.com.sa?subject=' + encodeURIComponent('طلب عرض سعر') + '&body=' + encodeURIComponent(`الاسم: ${f.get('name')}\nالجوال: ${f.get('phone')}\nالجهة: ${f.get('company') || '-'}\nالخدمة: ${f.get('service')}\n${f.get('msg')}`);
+  window.open('https://wa.me/966552894990?text=' + encodeURIComponent(`طلب خدمة من الموقع\nالاسم: ${f.get('name')}\nالجوال: ${f.get('phone')}\nالخدمة: ${f.get('service')}\n${f.get('msg')}`), '_blank');
 };
 
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
